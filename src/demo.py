@@ -8,6 +8,7 @@ from src.mechanisms import (mean_mechanism, median_mechanism, midpoint_mechanism
                             make_phantom_median, lrm_mechanism)
 from src.detector import find_manipulations
 from src.metrics import social_cost, max_cost, optimal_social_cost, optimal_max_cost, ratio
+from src.experiment import manipulation_rate
 
 RULES = {
     "mean": mean_mechanism,
@@ -39,7 +40,12 @@ def part_b(n_profiles=200, n_agents=5, seed=0):
         raise ValueError("n_agents must be a positive odd number")
 
     print(f"\nB. Manipulation rate: {n_profiles} random profiles, {n_agents} agents, locations in [0, 10]")
-
+    
+    print(f"{'rule':16} {'profiles with a profitable lie':>30}")
+    for name, mech in RULES.items():
+        # The same seed gives every rule the same random profiles.
+        rate = manipulation_rate(mech, n_profiles=n_profiles, n_agents=n_agents, seed=seed)
+        print(f"{name:16} {100 * rate:29.1f}%")
 
 # Compare social and maximum costs against their optimal values.
 def part_c():
